@@ -1,152 +1,220 @@
-# Design Guidelines: Dataset Curation Platform
+# Design Guidelines: Dataset Curation Platform - Sci-Fi Edition
 
 ## Design Approach
 
-**Selected Approach:** Design System + Reference-Based Hybrid
+**Theme:** Futuristic Cyberpunk / Sci-Fi Command Center  
+**Primary References:** Blade Runner UI, Cyberpunk 2077, Sci-Fi Terminal Interfaces, Holographic HUDs
 
-**Primary References:** Linear (clean data interfaces), Notion (flexible content management), Vercel Dashboard (modern developer tools)
-
-**Rationale:** This is a utility-focused productivity tool for ML engineers requiring information density, efficient workflows, and data visualization. We'll prioritize clarity, speed, and precision over decorative elements.
+**Rationale:** Transform the dataset curation platform into a high-tech neural network training command center. Think futuristic AI research lab with holographic displays, neon accents, and sleek data visualization interfaces.
 
 ## Core Design Principles
 
-1. **Data-First Clarity:** Information hierarchy optimized for quick scanning and decision-making
-2. **Workflow Efficiency:** Keyboard-first navigation, minimal clicks, contextual actions
-3. **Trustworthy Professionalism:** Clean, modern aesthetic that inspires confidence in data integrity
-4. **Adaptive Density:** Comfortable default view with options to increase information density for power users
+1. **Neon-Lit Data Interfaces:** Electric glows on interactive elements, holographic feel
+2. **Terminal Aesthetics:** Monospace typography, matrix-style data streams
+3. **Cyberpunk Minimalism:** Dark voids with sharp neon highlights
+4. **Futuristic Feedback:** Glowing borders, pulsing animations, scanline effects
 
 ## Color Palette
 
-### Dark Mode (Primary)
-- **Background:** 222 10% 10% (rich dark base)
-- **Surface:** 222 10% 14% (cards, panels)
-- **Surface Elevated:** 222 10% 18% (modals, dropdowns)
-- **Border:** 222 10% 22% (subtle separation)
-- **Border Interactive:** 222 10% 30% (hover states)
+### Dark Mode (Exclusive - Deep Space Theme)
+- **Background:** 240 10% 3% (near-black void)
+- **Surface:** 240 8% 6% (elevated panels)
+- **Surface Elevated:** 240 8% 9% (modals, floating elements)
+- **Border:** 180 100% 50% / 0.15 (subtle cyan glow)
+- **Border Interactive:** 180 100% 50% / 0.4 (bright cyan on hover)
 
-### Brand & Accents
-- **Primary:** 217 91% 60% (vibrant blue for CTAs, active states)
-- **Primary Muted:** 217 50% 35% (backgrounds, subtle highlights)
-- **Success:** 142 71% 45% (approved, complete)
-- **Warning:** 38 92% 50% (review needed, duplicates)
-- **Danger:** 0 72% 51% (errors, unsafe content)
-- **Info:** 199 89% 48% (neutral information, enrichment status)
+### Neon Accents (Electric/Holographic)
+- **Primary (Cyan):** 180 100% 50% (electric cyan - main accent)
+- **Primary Glow:** 180 100% 70% (brighter cyan for glows)
+- **Secondary (Purple):** 280 100% 60% (electric purple)
+- **Secondary Glow:** 280 100% 80% (bright purple glow)
+- **Success (Terminal Green):** 140 100% 50% (matrix green)
+- **Warning (Amber):** 38 100% 60% (electric orange/amber)
+- **Danger (Red Alert):** 0 100% 60% (neon red)
+- **Info (Blue):** 210 100% 60% (electric blue)
 
 ### Content & Text
-- **Text Primary:** 0 0% 95% (main content)
-- **Text Secondary:** 0 0% 65% (metadata, labels)
-- **Text Tertiary:** 0 0% 45% (timestamps, counts)
+- **Text Primary:** 180 100% 95% (cyan-tinted white)
+- **Text Secondary:** 180 30% 70% (desaturated cyan)
+- **Text Tertiary:** 180 20% 50% (dim cyan)
+- **Text Accent:** 180 100% 60% (bright cyan)
+
+### Special Effects
+- **Glow Primary:** 0 0 20px rgba(0, 255, 255, 0.6) (cyan glow)
+- **Glow Secondary:** 0 0 20px rgba(138, 43, 226, 0.6) (purple glow)
+- **Scanline Overlay:** Subtle horizontal lines for retro-futuristic feel
+- **Grid Background:** Faint grid pattern on backgrounds
 
 ## Typography
 
 **Font Families:**
-- Primary: Inter (UI, data, labels) via Google Fonts
-- Monospace: JetBrains Mono (file paths, hashes, technical data)
+- Primary: JetBrains Mono (monospace everywhere - terminal aesthetic)
+- Display: Orbitron or Exo 2 (futuristic headers) via Google Fonts
+- Fallback: Consolas, Monaco, monospace
 
 **Scale & Usage:**
-- Hero/Page Headers: text-3xl font-semibold (30px)
-- Section Headers: text-xl font-semibold (20px)
-- Card Titles: text-base font-medium (16px)
-- Body Text: text-sm (14px)
-- Metadata/Labels: text-xs (12px)
-- Code/Technical: text-xs font-mono
+- Hero/Page Headers: text-3xl font-bold tracking-wide uppercase (COMMAND CENTER STYLE)
+- Section Headers: text-xl font-semibold tracking-wider
+- Card Titles: text-base font-medium tracking-wide
+- Body Text: text-sm font-mono (terminal style)
+- Metadata/Labels: text-xs font-mono tracking-wide
+- Code/Technical: text-xs font-mono text-cyan-400
+
+**Text Effects:**
+- Headers: Subtle glow effect (text-shadow)
+- Interactive text: Brightness increase on hover
+- Status text: Pulsing animation for active states
+
+## Visual Effects
+
+### Glowing Borders
+```css
+box-shadow: 
+  0 0 10px rgba(0, 255, 255, 0.3),
+  0 0 20px rgba(0, 255, 255, 0.1),
+  inset 0 0 10px rgba(0, 255, 255, 0.1);
+```
+
+### Scanlines Effect
+- Subtle horizontal lines overlaid on surfaces
+- Opacity: 0.03-0.05
+- Creates retro-futuristic CRT monitor aesthetic
+
+### Grid Background
+- Faint cyan grid pattern on main background
+- Perspective grid for depth
+- Glowing grid intersections
+
+### Holographic Elements
+- Semi-transparent panels with backdrop blur
+- Rainbow gradient edges
+- Slight color shift on hover
+
+### Pulse Animations
+- Active processing indicators: cyan pulsing glow
+- Upload progress: traveling light effect
+- Status badges: subtle pulse for "active" states
 
 ## Layout System
 
-**Spacing Primitives:** Tailwind units of 2, 4, 6, and 8 for consistency
-- Tight spacing: gap-2, p-2 (component internals)
-- Standard spacing: gap-4, p-4 (card padding, section gaps)
-- Comfortable spacing: gap-6, p-6 (panel sections)
-- Section spacing: gap-8, p-8 (major layout divisions)
+**Spacing Primitives:** Tighter spacing for dense, technical feel
+- Minimal spacing: gap-1, p-1 (tight data rows)
+- Standard spacing: gap-2, p-3 (component internals)
+- Comfortable spacing: gap-4, p-4 (panel sections)
+- Section spacing: gap-6, p-6 (major divisions)
 
 **Grid Systems:**
-- Asset Grid: grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 (adaptive density)
-- Dashboard Layout: Sidebar (280px) + Main Content (flex-1) + Inspector Panel (360px, collapsible)
-- Form Layouts: max-w-2xl for optimal readability
+- Asset Grid: Dense grid with glowing borders between items
+- Dashboard: Sidebar (280px) with neon edge + Main (flex-1) + Inspector (360px) with glow
+- Form Layouts: Compact, terminal-style forms
 
 ## Component Library
 
 ### Navigation
-- **Top Bar:** Fixed header with logo, global search, workspace selector, user menu. Height: h-14. Dark surface with border-b
-- **Sidebar:** Collapsible navigation (280px → 60px). Grouped sections: Upload, Assets, Labeling, Datasets, Exports. Icons + labels, active state with accent background
-- **Breadcrumbs:** text-xs with chevrons for deep navigation paths
+- **Top Bar:** Translucent dark with cyan bottom border glow. Height: h-12. Glass-morphism effect
+- **Sidebar:** Dark panel with glowing cyan left edge. Active items: bright cyan background with glow. Icons with neon outlines
+- **Breadcrumbs:** Cyan text with > separators, glowing on hover
 
 ### Upload Zone
-- **Drag-Drop Area:** Dashed border (border-dashed border-2), large centered upload icon, file type indicators
-- **Upload Queue:** Compact list showing filename, size, progress bar, status icon. Success: green check, Processing: blue spinner, Error: red X
-- **Chunked Upload Progress:** Thin progress bar with percentage, transfer speed indicator
+- **Drag-Drop Area:** Animated cyan dashed border with glow. Large holographic upload icon
+- **Upload Queue:** Terminal-style list with cyan progress bars, glowing status indicators
+- **Progress:** Neon cyan bar with traveling light animation, digital percentage display
 
 ### Asset Cards
-- **Grid View:** Square cards with thumbnail preview, overlay metadata on hover (filename, size, format), checkbox top-left, status badge top-right
-- **List View:** Compact rows with small thumbnail, metadata columns (name, type, size, status, labels, date), sortable headers
-- **Preview Modal:** Full-screen overlay with large preview, metadata sidebar, labeling tools, keyboard navigation (← →)
+- **Grid View:** Dark cards with glowing cyan borders. Thumbnail with scanline overlay. Hover: bright glow, slight lift
+- **List View:** Terminal rows with alternating subtle glow. Monospace data. Cyan highlights
+- **Preview Modal:** Full-screen with heavy backdrop blur, glowing frame, floating metadata panel
 
 ### Labeling Interface
-- **Caption Editor:** Text area with character count, AI suggestion chip ("Use AI Draft"), confidence indicator
-- **Classification:** Radio buttons or tag chips, searchable dropdown for large taxonomies
-- **Annotation Tools:** Canvas overlay with toolbar (bbox, polygon, point), color-coded labels, undo/redo stack
-- **Video Timeline:** Scrubber with keyframe markers, shot boundaries, per-shot label panel
+- **Caption Editor:** Dark text area with glowing cyan border. AI chip: purple glow with "⚡ NEURAL" prefix
+- **Classification:** Glowing radio buttons, neon tag chips
+- **Annotation Tools:** Floating toolbar with glowing icons, neon-colored bounding boxes
+- **Video Timeline:** Neon progress bar with glowing keyframe markers, waveform visualization
 
 ### Data Tables
-- **Metadata Tables:** Dense rows with monospace for hashes/IDs, column resize, inline filters, bulk actions toolbar
-- **Export Config:** Form with radio groups (format selection), checkboxes (options), preview panel showing sample output
+- **Metadata Tables:** Terminal-style rows, cyan headers, glowing sort indicators, monospace data
+- **Hover Effects:** Row highlight with subtle glow
+- **Selection:** Bright cyan background with glow
 
 ### Status & Indicators
-- **Status Badges:** Rounded pills with dot indicator. Colors: gray (raw), blue (processing), green (ready), yellow (review), red (error)
-- **Quality Scores:** Horizontal bar charts with numeric value, color gradient from red → yellow → green
-- **Duplicate Clusters:** Group cards with connecting lines, similarity percentage badge
+- **Status Badges:** 
+  - Raw: Gray with faint glow
+  - Processing: Pulsing cyan glow
+  - Normalized: Green glow (matrix style)
+  - Enriched: Purple glow
+  - Error: Red alert glow with pulse
+- **Quality Scores:** Neon gradient bars (red → yellow → cyan)
+- **Progress:** Animated traveling lights along bars
 
 ### Panels & Modals
-- **Inspector Panel:** Right sidebar with sections (Metadata, Derived Content, Labels, Safety, History). Collapsible sections with chevron icons
-- **Modal Dialogs:** Centered overlay with backdrop blur, max-w-2xl, clear header/body/footer separation
+- **Inspector Panel:** Translucent dark with glowing cyan border. Sections with neon headers
+- **Modal Dialogs:** Heavy backdrop blur (20px), glowing cyan frame, floating appearance
+- **Tooltips:** Dark with cyan glow, terminal-style text
 
 ### Forms
-- **Input Fields:** Dark surface with lighter border, focus ring in primary color, label above with text-sm font-medium
-- **File Metadata Form:** Grid layout with fields for source, license (dropdown), consent (toggle), tags (multi-select chips)
-- **Split Configuration:** Radio group for strategy (hash-based, stratified), percentage sliders for train/val/test
+- **Input Fields:** Dark with glowing cyan focus ring, monospace text
+- **Buttons:** Primary: cyan with bright glow. Hover: intensified glow
+- **Toggles:** Glowing track, cyan active state
+- **Sliders:** Neon track with glowing thumb
 
 ### Visualizations
-- **Embedding Space:** Scatter plot using D3.js or similar, zoomable, cluster outlines, hover tooltips
-- **Duplicate Graph:** Network diagram showing connected assets, edge thickness = similarity
-- **Pipeline Flow:** Horizontal node-based diagram with stage status (gray → blue → green)
+- **Embedding Space:** Glowing points in 3D space, cyan connection lines, grid floor
+- **Duplicate Graph:** Network with glowing nodes, pulsing edges
+- **Pipeline Flow:** Horizontal flow with glowing stage connections, active stage pulses
 
 ## Animations
 
-**Minimal & Purposeful:**
-- Hover transitions: transition-colors duration-150
-- Modal entry: opacity + slight scale (from-95 to-100)
-- Loading spinners: border-t-transparent animate-spin
-- Drag feedback: cursor-grabbing, opacity-50 during drag
-- NO scroll animations, parallax, or decorative motion
+**Futuristic & Dynamic:**
+- **Hover:** Glow intensity increase + slight scale (1.02)
+- **Active:** Pulse animation for processing states
+- **Modal Entry:** Fade + scale from center + glow intensify
+- **Loading:** Rotating glowing ring or matrix-style falling code
+- **Data Stream:** Scrolling terminal text effect
+- **Scanlines:** Subtle vertical scan animation
+- **Transitions:** Smooth color shifts (300ms ease-out)
 
-## Images
+### Special Animations
+```css
+/* Pulse glow */
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(0,255,255,0.4); }
+  50% { box-shadow: 0 0 40px rgba(0,255,255,0.8); }
+}
 
-This platform displays user-uploaded content (images, video thumbnails, document previews) rather than marketing imagery. No hero images needed.
+/* Traveling light */
+@keyframes travel-light {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
 
-**Asset Previews:**
-- Thumbnails: Centered crop, aspect-ratio-square for grid consistency
-- Full previews: Contained fit, dark background, centered
-- Video: Poster frame with play overlay
-- Documents: First page render at 72 DPI
+/* Scanline */
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+```
 
 ## Accessibility
 
-- ARIA labels on all interactive elements
-- Keyboard shortcuts overlay (press "?")
-- Focus visible with 2px primary-colored ring
-- High contrast mode toggle (increases border/text contrast)
-- Screen reader announcements for upload progress, enrichment status
+- High contrast neon colors for visibility
+- Focus states: Extra bright cyan glow (impossible to miss)
+- Keyboard shortcuts: Terminal-style overlay with glowing keys
+- Screen reader: Full ARIA support maintained
+- Reduced motion: Disable pulse/scan animations while keeping glows
 
 ## Responsive Behavior
 
-- **Mobile (< 768px):** Single column, hamburger nav, full-screen preview
-- **Tablet (768-1024px):** Two-column grid, collapsible sidebar, simplified inspector
-- **Desktop (> 1024px):** Full three-column layout, maximum information density
-- **Ultra-wide (> 1920px):** Centered max-w-screen-2xl container to prevent excessive stretching
+Same breakpoints but with enhanced visual effects:
+- Mobile: Simplified glows (performance)
+- Tablet: Moderate effects
+- Desktop: Full sci-fi experience with all effects
 
 ## Key Design Differentiators
 
-- **Monospace Typography:** Used extensively for technical data (hashes, URIs, JSON) to reinforce precision
-- **Compact Density:** Information-rich without feeling cramped, using careful spacing hierarchy
-- **Status-Driven Color:** Color exclusively communicates state/status, not decoration
-- **Tool-Feel:** Reminiscent of professional creative software (Figma, Photoshop) with dark theme, floating panels, precise controls
+- **Terminal Everywhere:** Monospace fonts throughout
+- **Neon Glows:** Every interactive element glows
+- **Dark Void:** Nearly black backgrounds for contrast
+- **Holographic UI:** Translucent panels with blurs
+- **Cyberpunk Aesthetic:** Sharp angles, electric colors, futuristic typography
+- **Matrix Vibes:** Falling code animations, terminal green for success states
+- **Sci-Fi Command Center:** Feels like piloting a spaceship or neural network control panel
