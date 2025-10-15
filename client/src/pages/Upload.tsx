@@ -40,7 +40,7 @@ export default function Upload() {
         : "document";
 
       // Get the storage path from our mapping
-      const storagePath = uploadUrlToStoragePath.current.get(file.uploadURL) || file.uploadURL;
+      const storagePath = uploadUrlToStoragePath.current.get(file.uploadURL || '') || file.uploadURL || '';
 
       try {
         await fetch("/api/assets", {
@@ -83,10 +83,11 @@ export default function Upload() {
 
   return (
     <div className="space-y-6" data-testid="page-upload">
-      <div>
-        <h1 className="text-3xl font-semibold mb-2">Upload Assets</h1>
-        <p className="text-muted-foreground">
-          Upload images, videos, or documents to begin dataset curation
+      <div className="relative">
+        <div className="corner-brackets" />
+        <h1 className="text-3xl font-bold tracking-tight neon-text">UPLOAD ASSETS</h1>
+        <p className="text-muted-foreground mt-2 font-mono">
+          // INITIALIZE DATA STREAM // IMAGES • VIDEOS • DOCUMENTS
         </p>
       </div>
 

@@ -401,6 +401,204 @@ input, textarea, select, button {
   animation: pulse-glow 1s ease-in-out infinite;
 }
 
+/* Hexagonal corner brackets - Sci-Fi UI element */
+.corner-brackets::before,
+.corner-brackets::after {
+  content: '';
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgba(0, 255, 255, 0.4);
+}
+
+.corner-brackets::before {
+  top: -2px;
+  left: -2px;
+  border-right: none;
+  border-bottom: none;
+}
+
+.corner-brackets::after {
+  bottom: -2px;
+  right: -2px;
+  border-left: none;
+  border-top: none;
+}
+
+/* Floating particles background */
+@keyframes float-particle {
+  0%, 100% {
+    transform: translate(0, 0) rotate(0deg);
+    opacity: 0.3;
+  }
+  50% {
+    transform: translate(100px, -100px) rotate(180deg);
+    opacity: 0.6;
+  }
+}
+
+.particle {
+  position: fixed;
+  width: 2px;
+  height: 2px;
+  background: rgba(0, 255, 255, 0.5);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 1;
+  animation: float-particle 10s ease-in-out infinite;
+}
+
+/* Data stream effect - Matrix style */
+@keyframes data-stream {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh);
+    opacity: 0;
+  }
+}
+
+.data-stream {
+  position: fixed;
+  top: 0;
+  width: 1px;
+  height: 100px;
+  background: linear-gradient(to bottom, 
+    transparent, 
+    rgba(0, 255, 255, 0.8), 
+    transparent
+  );
+  animation: data-stream 3s linear infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Hexagonal pattern overlay */
+.hex-pattern {
+  background-image: 
+    linear-gradient(30deg, transparent 40%, rgba(0, 255, 255, 0.02) 40%, rgba(0, 255, 255, 0.02) 60%, transparent 60%),
+    linear-gradient(150deg, transparent 40%, rgba(0, 255, 255, 0.02) 40%, rgba(0, 255, 255, 0.02) 60%, transparent 60%);
+  background-size: 40px 70px;
+}
+
+/* Boot sequence animation */
+@keyframes boot-sequence {
+  0% {
+    opacity: 0;
+    transform: scale(0.95);
+    filter: blur(10px);
+  }
+  50% {
+    opacity: 1;
+    filter: blur(5px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+  }
+}
+
+.boot-sequence {
+  animation: boot-sequence 0.8s ease-out;
+}
+
+/* Glitch effect for errors */
+@keyframes glitch {
+  0% {
+    transform: translate(0);
+    filter: hue-rotate(0deg);
+  }
+  20% {
+    transform: translate(-2px, 2px);
+    filter: hue-rotate(90deg);
+  }
+  40% {
+    transform: translate(2px, -2px);
+    filter: hue-rotate(180deg);
+  }
+  60% {
+    transform: translate(-2px, -2px);
+    filter: hue-rotate(270deg);
+  }
+  80% {
+    transform: translate(2px, 2px);
+    filter: hue-rotate(360deg);
+  }
+  100% {
+    transform: translate(0);
+    filter: hue-rotate(0deg);
+  }
+}
+
+.glitch-error {
+  animation: glitch 0.3s ease-in-out;
+}
+
+/* Enhanced status processing with rotating ring */
+@keyframes rotate-ring {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.processing-ring {
+  position: relative;
+}
+
+.processing-ring::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border: 2px solid transparent;
+  border-top-color: rgba(0, 255, 255, 0.8);
+  border-radius: inherit;
+  animation: rotate-ring 1s linear infinite;
+}
+
+/* Neon text glow effect */
+.neon-text {
+  color: rgba(0, 255, 255, 1);
+  text-shadow: 
+    0 0 10px rgba(0, 255, 255, 0.8),
+    0 0 20px rgba(0, 255, 255, 0.6),
+    0 0 30px rgba(0, 255, 255, 0.4),
+    0 0 40px rgba(0, 255, 255, 0.2);
+}
+
+/* Holographic shimmer effect */
+@keyframes holographic-shimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+.holo-shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(0, 255, 255, 0.1),
+    rgba(138, 43, 226, 0.1),
+    transparent
+  );
+  background-size: 200% 100%;
+  animation: holographic-shimmer 3s linear infinite;
+}
+
 /* Reduced motion preferences */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -409,7 +607,11 @@ input, textarea, select, button {
     transition-duration: 0.01ms !important;
   }
   
-  body::after {
+  body::after,
+  .particle,
+  .data-stream,
+  .processing-ring::before,
+  .holo-shimmer {
     animation: none;
   }
   
