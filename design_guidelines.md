@@ -173,6 +173,23 @@ box-shadow:
 - **Scanlines:** Subtle vertical scan animation
 - **Transitions:** Smooth color shifts (300ms ease-out)
 
+### Quantum Particle Wave Animations
+**Physics-Inspired Visual Effects:**
+- **Quantum Wave Motion** (`.quantum-wave`): Particles follow sine wave trajectories with synchronized rotation
+- **Interference Rings** (`.interference-ring`): Expanding circular patterns simulating wave interference (double-slit experiment)
+- **Superposition Effect** (`.superposition-effect`): Blur and fade representing quantum uncertainty
+- **Quantum Tunneling** (`.quantum-tunnel`): Particles phase through space with perspective transform
+- **Entangled Particles** (`.entangled-particle`): Two synchronized particles orbiting in opposite directions
+- **Wave Collapse** (`.wave-collapse`): Expanding rings on interaction (measurement collapse visualization)
+- **Quantum Field Distortion** (`.quantum-field-distortion`): 3D perspective warping
+- **Probability Cloud** (`.probability-cloud`): Pulsing glow representing position uncertainty
+- **Quantum Processing** (`.quantum-processing`): Dual-wave rings for active processing states
+
+**Status Badge Effects:**
+- Processing states: Use `status-processing quantum-processing probability-cloud`
+- Error states: Use `status-error glitch-error`
+- Other states: `status-raw`, `status-normalized`, `status-enriched`, `status-labeled`, `status-approved`
+
 ### Special Animations
 ```css
 /* Pulse glow */
@@ -191,6 +208,19 @@ box-shadow:
 @keyframes scanline {
   0% { transform: translateY(-100%); }
   100% { transform: translateY(100%); }
+}
+
+/* Quantum wave motion */
+@keyframes quantum-wave {
+  0% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-30px) rotate(180deg); }
+  100% { transform: translateY(0) rotate(360deg); }
+}
+
+/* Interference pattern */
+@keyframes interference-ring {
+  0% { transform: scale(0.5); opacity: 0.8; }
+  100% { transform: scale(3); opacity: 0; }
 }
 ```
 
