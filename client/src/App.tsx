@@ -55,6 +55,27 @@ function App() {
     }))
   , []);
 
+  // Memoize quantum particles - wave motion
+  const quantumParticles = useMemo(() =>
+    [...Array(10)].map((_, i) => ({
+      key: i,
+      left: Math.random() * 100,
+      top: Math.random() * 100,
+      delay: Math.random() * 8,
+      duration: 8 + Math.random() * 4,
+    }))
+  , []);
+
+  // Memoize interference rings
+  const interferenceRings = useMemo(() =>
+    [...Array(3)].map((_, i) => ({
+      key: i,
+      left: 20 + i * 30,
+      top: 20 + i * 25,
+      delay: i * 1.5,
+    }))
+  , []);
+
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
@@ -86,6 +107,42 @@ function App() {
                 }}
               />
             ))}
+
+            {/* Quantum wave particles */}
+            {quantumParticles.map((q) => (
+              <div
+                key={q.key}
+                className="quantum-particle"
+                style={{
+                  left: `${q.left}%`,
+                  top: `${q.top}%`,
+                  animationDelay: `${q.delay}s`,
+                  animationDuration: `${q.duration}s`,
+                }}
+              />
+            ))}
+
+            {/* Quantum interference patterns */}
+            {interferenceRings.map((r) => (
+              <div
+                key={r.key}
+                className="interference-ring"
+                style={{
+                  left: `${r.left}%`,
+                  top: `${r.top}%`,
+                  animationDelay: `${r.delay}s`,
+                }}
+              />
+            ))}
+
+            {/* Entangled particle pair - orbiting center */}
+            <div 
+              className="fixed left-1/2 top-1/2 w-0 h-0 pointer-events-none z-1"
+              style={{ transform: 'translate(-50%, -50%)' }}
+            >
+              <div className="entangled-particle" />
+              <div className="entangled-particle" />
+            </div>
 
             <AppSidebar />
             <div className="flex flex-col flex-1 overflow-hidden relative z-10">

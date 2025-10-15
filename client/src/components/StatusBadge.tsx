@@ -10,25 +10,25 @@ interface StatusBadgeProps {
 const statusConfig = {
   raw: {
     label: "Raw",
-    className: "bg-muted text-muted-foreground border-muted-foreground/20",
+    className: "status-raw",
   },
   normalizing: {
     label: "Normalizing",
-    className: "bg-info/10 text-info border-info/20",
+    className: "status-processing quantum-processing probability-cloud",
     showSpinner: true,
   },
   normalized: {
     label: "Normalized",
-    className: "bg-info/10 text-info border-info/20",
+    className: "status-normalized",
   },
   enriching: {
     label: "Enriching",
-    className: "bg-primary/10 text-primary border-primary/20",
+    className: "status-processing quantum-processing probability-cloud",
     showSpinner: true,
   },
   enriched: {
     label: "Enriched",
-    className: "bg-primary/10 text-primary border-primary/20",
+    className: "status-enriched",
   },
   labeling: {
     label: "Labeling",
@@ -36,15 +36,15 @@ const statusConfig = {
   },
   labeled: {
     label: "Labeled",
-    className: "bg-success/10 text-success border-success/20",
+    className: "status-labeled",
   },
   approved: {
     label: "Approved",
-    className: "bg-success text-success-foreground border-success",
+    className: "status-approved",
   },
   error: {
     label: "Error",
-    className: "bg-destructive/10 text-destructive border-destructive/20",
+    className: "status-error glitch-error",
   },
 };
 
@@ -57,7 +57,7 @@ export function StatusBadge({ status, className }: StatusBadgeProps) {
       className={`${config.className} ${className || ""} text-xs font-medium gap-1`}
       data-testid={`status-badge-${status}`}
     >
-      {config.showSpinner && <Loader2 className="h-3 w-3 animate-spin" />}
+      {'showSpinner' in config && config.showSpinner && <Loader2 className="h-3 w-3 animate-spin" />}
       {config.label}
     </Badge>
   );

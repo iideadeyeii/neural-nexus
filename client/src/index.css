@@ -599,6 +599,223 @@ input, textarea, select, button {
   animation: holographic-shimmer 3s linear infinite;
 }
 
+/* ========== QUANTUM EFFECTS ========== */
+
+/* Quantum wave motion - particles move in sine wave patterns */
+@keyframes quantum-wave {
+  0%, 100% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(50px, -30px) rotate(90deg);
+  }
+  50% {
+    transform: translate(100px, 0) rotate(180deg);
+  }
+  75% {
+    transform: translate(50px, 30px) rotate(270deg);
+  }
+}
+
+.quantum-particle {
+  position: fixed;
+  width: 3px;
+  height: 3px;
+  background: rgba(0, 255, 255, 0.6);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 1;
+  animation: quantum-wave 8s ease-in-out infinite;
+  box-shadow: 
+    0 0 10px rgba(0, 255, 255, 0.8),
+    0 0 20px rgba(0, 255, 255, 0.4);
+}
+
+/* Quantum interference pattern */
+@keyframes interference-wave {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.5);
+  }
+}
+
+.interference-ring {
+  position: fixed;
+  width: 200px;
+  height: 200px;
+  border: 2px solid rgba(0, 255, 255, 0.3);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 1;
+  animation: interference-wave 4s ease-in-out infinite;
+}
+
+/* Quantum superposition - particle exists in multiple states */
+@keyframes superposition {
+  0%, 100% {
+    opacity: 1;
+    filter: blur(0px);
+  }
+  50% {
+    opacity: 0.3;
+    filter: blur(3px);
+  }
+}
+
+.superposition {
+  animation: superposition 2s ease-in-out infinite;
+}
+
+/* Quantum tunneling effect - particles phase through barriers */
+@keyframes quantum-tunnel {
+  0% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+  45% {
+    opacity: 1;
+    transform: translateX(45%) scale(1);
+  }
+  50% {
+    opacity: 0;
+    transform: translateX(50%) scale(0.5);
+    filter: blur(10px);
+  }
+  55% {
+    opacity: 0;
+    transform: translateX(55%) scale(0.5);
+    filter: blur(10px);
+  }
+  60% {
+    opacity: 1;
+    transform: translateX(60%) scale(1);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(100%) scale(1);
+  }
+}
+
+.quantum-tunnel {
+  animation: quantum-tunnel 6s ease-in-out infinite;
+}
+
+/* Entangled particles - move in synchronized patterns */
+@keyframes entangled-orbit {
+  0% {
+    transform: rotate(0deg) translateX(100px) rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg) translateX(100px) rotate(-360deg);
+  }
+}
+
+.entangled-particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: rgba(138, 43, 226, 0.8);
+  border-radius: 50%;
+  animation: entangled-orbit 4s linear infinite;
+  box-shadow: 
+    0 0 10px rgba(138, 43, 226, 0.8),
+    0 0 20px rgba(138, 43, 226, 0.4);
+}
+
+.entangled-particle:nth-child(2) {
+  animation-direction: reverse;
+  background: rgba(0, 255, 255, 0.8);
+  box-shadow: 
+    0 0 10px rgba(0, 255, 255, 0.8),
+    0 0 20px rgba(0, 255, 255, 0.4);
+}
+
+/* Wave function collapse visualization */
+@keyframes wave-collapse {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.5);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(3);
+    opacity: 0;
+  }
+}
+
+.wave-collapse {
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  border: 2px solid rgba(0, 255, 255, 0.6);
+  border-radius: 50%;
+  animation: wave-collapse 1.5s ease-out infinite;
+}
+
+/* Quantum field distortion */
+@keyframes field-distortion {
+  0%, 100% {
+    transform: perspective(500px) rotateX(0deg) rotateY(0deg);
+  }
+  33% {
+    transform: perspective(500px) rotateX(10deg) rotateY(10deg);
+  }
+  66% {
+    transform: perspective(500px) rotateX(-10deg) rotateY(-10deg);
+  }
+}
+
+.quantum-field {
+  animation: field-distortion 6s ease-in-out infinite;
+}
+
+/* Probability cloud - particle position uncertainty */
+@keyframes probability-cloud {
+  0%, 100% {
+    box-shadow: 
+      0 0 20px rgba(0, 255, 255, 0.4),
+      0 0 40px rgba(0, 255, 255, 0.2),
+      0 0 60px rgba(0, 255, 255, 0.1);
+  }
+  50% {
+    box-shadow: 
+      0 0 40px rgba(0, 255, 255, 0.6),
+      0 0 80px rgba(0, 255, 255, 0.4),
+      0 0 120px rgba(0, 255, 255, 0.2);
+  }
+}
+
+.probability-cloud {
+  animation: probability-cloud 3s ease-in-out infinite;
+}
+
+/* Quantum state indicator - for processing states */
+.quantum-processing {
+  position: relative;
+}
+
+.quantum-processing::before,
+.quantum-processing::after {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border: 2px solid rgba(0, 255, 255, 0.4);
+  border-radius: inherit;
+  animation: quantum-wave 4s ease-in-out infinite;
+}
+
+.quantum-processing::after {
+  animation-delay: -2s;
+  border-color: rgba(138, 43, 226, 0.4);
+}
+
 /* Reduced motion preferences */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -611,7 +828,17 @@ input, textarea, select, button {
   .particle,
   .data-stream,
   .processing-ring::before,
-  .holo-shimmer {
+  .holo-shimmer,
+  .quantum-particle,
+  .interference-ring,
+  .superposition,
+  .quantum-tunnel,
+  .entangled-particle,
+  .wave-collapse,
+  .quantum-field,
+  .probability-cloud,
+  .quantum-processing::before,
+  .quantum-processing::after {
     animation: none;
   }
   
