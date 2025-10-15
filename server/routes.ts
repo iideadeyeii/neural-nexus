@@ -58,6 +58,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // ============================================
+  // HEALTH CHECK
+  // ============================================
+  app.get("/api/health", (req, res) => {
+    res.status(200).json({ 
+      status: "healthy",
+      timestamp: new Date().toISOString()
+    });
+  });
+
+  // ============================================
   // ASSET ROUTES
   // ============================================
 
