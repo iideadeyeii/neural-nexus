@@ -118,6 +118,25 @@ The system follows a multi-stage asset processing workflow:
 
 ## Recent Changes (October 15, 2025)
 
+### Quantum Particle Wave Effects ✅
+- **Advanced Quantum Animations**: Complete quantum physics-inspired visual system
+  - **Quantum Wave Motion** (`quantum-wave`): Particles follow sine wave trajectories with synchronized rotation
+  - **Interference Rings** (`interference-ring`): Expanding circular patterns simulating wave interference (double-slit experiment)
+  - **Superposition Effect** (`superposition-effect`): Blur and fade representing quantum uncertainty
+  - **Quantum Tunneling** (`quantum-tunnel`): Particles phase through space with perspective transform
+  - **Entangled Particles** (`entangled-particle`): Two synchronized particles orbiting in opposite directions
+  - **Wave Collapse** (`wave-collapse`): Expanding rings on interaction (measurement collapse visualization)
+  - **Quantum Field Distortion** (`quantum-field-distortion`): 3D perspective warping
+  - **Probability Cloud** (`probability-cloud`): Pulsing glow representing position uncertainty
+  - **Quantum Processing** (`quantum-processing`): Dual-wave rings for active processing states
+- **App Integration**: Added to App.tsx background with 10 wave particles, 3 interference rings, entangled pair
+- **Status Badge Effects**: Processing states use quantum-processing and probability-cloud, errors use glitch-error
+- **Performance**: All particle positions memoized to prevent flicker on re-renders
+- **Accessibility**: Comprehensive `@media (prefers-reduced-motion)` support for all quantum animations
+- **CSS Classes Available**: quantum-particle, quantum-wave, interference-ring, entangled-particle, quantum-tunnel, superposition-effect, wave-collapse, quantum-field-distortion, probability-cloud, quantum-processing, status-* utilities, glitch-error
+
+## Recent Changes (October 15, 2025)
+
 ### Real Content Normalization Implementation ✅
 - **server/normalization.ts**: Complete processing pipeline for images, videos, documents
   - **Image**: WebP conversion (quality 90), EXIF stripping, dimension extraction, perceptual hashing (8x8 grayscale) for deduplication. Uploads to `normalized/{name}.webp`
