@@ -143,8 +143,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
           // For documents, save extracted text to derived table
           if (modality === "document" && result.extractedText) {
-            const existing = await storage.getDerivedByAssetId(asset.id);
-            if (existing) {
+            // Check if derived record exists by fetching the asset
+            const assetWithDerived = await storage.getAsset(asset.id);
+            if (assetWithDerived?.derived) {
               await storage.updateDerived(asset.id, { ocrText: result.extractedText });
             } else {
               await storage.createDerived({
