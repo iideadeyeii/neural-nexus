@@ -48,11 +48,8 @@ export default function Datasets() {
 
   const createVersionMutation = useMutation({
     mutationFn: async (data: any) => {
-      return apiRequest("/api/versions", {
-        method: "POST",
-        body: JSON.stringify(data),
-        headers: { "Content-Type": "application/json" },
-      });
+      const response = await apiRequest("POST", "/api/versions", data);
+      return response.json();
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/versions"] });
@@ -91,11 +88,8 @@ export default function Datasets() {
     if (!selectedVersion) return;
     
     try {
-      const result = await apiRequest(`/api/versions/${selectedVersion.id}/export`, {
-        method: "POST",
-        body: JSON.stringify({ format, options }),
-        headers: { "Content-Type": "application/json" },
-      });
+      const response = await apiRequest("POST", `/api/versions/${selectedVersion.id}/export`, { format, options });
+      const result = await response.json();
       
       // Download the export as JSON
       const blob = new Blob([JSON.stringify(result.exportData, null, 2)], {

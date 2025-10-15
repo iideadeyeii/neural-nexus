@@ -24,10 +24,8 @@ export default function Labeling() {
 
   const generateCaptionMutation = useMutation({
     mutationFn: async (assetId: string) => {
-      const result = await apiRequest(`/api/assets/${assetId}/generate-caption`, {
-        method: "POST",
-      });
-      return result;
+      const response = await apiRequest("POST", `/api/assets/${assetId}/generate-caption`, undefined);
+      return response.json();
     },
     onSuccess: (data) => {
       setAiSuggestion(data.caption);
@@ -48,11 +46,8 @@ export default function Labeling() {
 
   const saveLabelMutation = useMutation({
     mutationFn: async (data: { assetId: string; task: string; value: any; who: "user" | "auto" }) => {
-      return apiRequest("/api/labels", {
-        method: "POST",
-        body: JSON.stringify(data),
-        headers: { "Content-Type": "application/json" },
-      });
+      const response = await apiRequest("POST", "/api/labels", data);
+      return response.json();
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/assets"] });
