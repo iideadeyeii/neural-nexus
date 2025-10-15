@@ -158,7 +158,7 @@ function App() {
                     </div>
                     <div>
                       <h1 className="text-sm font-serif font-bold tracking-widest uppercase neon-text">
-                        NEURAL DATASET
+                        NEURAL NEXUS
                       </h1>
                       <p className="text-xs text-muted-foreground font-mono">
                         v2.0 // QUANTUM CORE

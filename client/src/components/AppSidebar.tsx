@@ -51,8 +51,8 @@ export function AppSidebar() {
             <Database className="h-5 w-5 text-primary-foreground" />
           </div>
           <div>
-            <h2 className="text-base font-semibold">Dataset Curator</h2>
-            <p className="text-xs text-muted-foreground">ML Training Data</p>
+            <h2 className="text-base font-semibold">Neural Nexus</h2>
+            <p className="text-xs text-muted-foreground">AI Training Lab</p>
           </div>
         </div>
       </SidebarHeader>
