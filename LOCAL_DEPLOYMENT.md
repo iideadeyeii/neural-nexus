@@ -1,8 +1,8 @@
-# Local Deployment Guide - Ubuntu 22.04
+# Neural Nexus - Local Deployment Guide (Ubuntu 22.04)
 
 ## Simple Local Deployment (No Cloud Storage Required)
 
-This guide is for deploying the Dataset Curation Platform on a local Ubuntu 22.04 machine using **local filesystem storage** instead of Google Cloud Storage.
+This guide is for deploying Neural Nexus on a local Ubuntu 22.04 machine using **local filesystem storage** instead of Google Cloud Storage.
 
 ---
 

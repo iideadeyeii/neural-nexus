@@ -1,4 +1,4 @@
-# Quick Start Guide
+# Neural Nexus - Quick Start Guide
 
 ## Choose Your Deployment Method
 

@@ -1,4 +1,4 @@
-# Dataset Curation Platform - Ubuntu 22.04 Deployment Guide
+# Neural Nexus - Ubuntu 22.04 Deployment Guide
 
 ## Prerequisites
 
@@ -43,11 +43,11 @@ sudo -u postgres psql
 
 In PostgreSQL shell:
 ```sql
-CREATE DATABASE dataset_curation;
-CREATE USER dataset_user WITH PASSWORD 'your_secure_password';
-GRANT ALL PRIVILEGES ON DATABASE dataset_curation TO dataset_user;
-\c dataset_curation
-GRANT ALL ON SCHEMA public TO dataset_user;
+CREATE DATABASE neural_nexus;
+CREATE USER nexus_user WITH PASSWORD 'your_secure_password';
+GRANT ALL PRIVILEGES ON DATABASE neural_nexus TO nexus_user;
+\c neural_nexus
+GRANT ALL ON SCHEMA public TO nexus_user;
 \q
 ```
 

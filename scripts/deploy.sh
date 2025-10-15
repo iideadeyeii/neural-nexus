@@ -1,11 +1,11 @@
 #!/bin/bash
 
-# Dataset Curation Platform - Deployment Script for Ubuntu 22.04
+# Neural Nexus - Deployment Script for Ubuntu 22.04
 # This script automates the deployment process
 
 set -e  # Exit on error
 
-echo "=== Dataset Curation Platform Deployment ==="
+echo "=== Neural Nexus Deployment ==="
 echo ""
 
 # Colors for output

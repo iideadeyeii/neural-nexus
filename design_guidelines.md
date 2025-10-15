@@ -1,11 +1,11 @@
-# Design Guidelines: Dataset Curation Platform - Sci-Fi Edition
+# Design Guidelines: Neural Nexus - Quantum Cyberpunk AI Training Lab
 
 ## Design Approach
 
 **Theme:** Futuristic Cyberpunk / Sci-Fi Command Center  
 **Primary References:** Blade Runner UI, Cyberpunk 2077, Sci-Fi Terminal Interfaces, Holographic HUDs
 
-**Rationale:** Transform the dataset curation platform into a high-tech neural network training command center. Think futuristic AI research lab with holographic displays, neon accents, and sleek data visualization interfaces.
+**Rationale:** Neural Nexus is a high-tech neural network training command center. Think futuristic AI research lab with holographic displays, quantum particle effects, neon accents, and sleek data visualization interfaces.
 
 ## Core Design Principles
 

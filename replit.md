@@ -1,8 +1,8 @@
-# Dataset Curation Platform
+# Neural Nexus
 
 ## Overview
 
-A professional web application for curating and transforming images, videos, and documents into clean, labeled datasets optimized for LoRA adapters and model fine-tuning. The platform handles the complete dataset lifecycle from upload through normalization, AI enrichment, labeling, versioning, and export in multiple ML-ready formats.
+Neural Nexus is an advanced AI training lab for curating and transforming images, videos, and documents into clean, labeled datasets optimized for LoRA adapters and model fine-tuning. The platform handles the complete dataset lifecycle from upload through normalization, AI enrichment, labeling, versioning, and export in multiple ML-ready formats.
 
 ## User Preferences
 

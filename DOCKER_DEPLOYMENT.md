@@ -1,4 +1,4 @@
-# Docker Deployment Guide
+# Neural Nexus - Docker Deployment Guide
 
 ## Quick Start with Docker Compose
 
