@@ -104,9 +104,9 @@ docker compose logs app
 
 **Native:**
 ```bash
-pm2 logs dataset-curation
+pm2 logs neural-nexus
 # or
-sudo journalctl -u dataset-curation -f
+sudo journalctl -u neural-nexus -f
 ```
 
 ### Database connection error

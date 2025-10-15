@@ -53,7 +53,7 @@ GRANT ALL ON SCHEMA public TO nexus_user;
 
 2. **Get Database Connection String**
 ```
-DATABASE_URL=postgresql://dataset_user:your_secure_password@localhost:5432/dataset_curation
+DATABASE_URL=postgresql://nexus_user:your_secure_password@localhost:5432/neural_nexus
 ```
 
 ## Application Setup
@@ -61,7 +61,7 @@ DATABASE_URL=postgresql://dataset_user:your_secure_password@localhost:5432/datas
 1. **Clone/Copy Application Files**
 ```bash
 # Copy all project files to your deployment directory
-cd /opt/dataset-curation
+cd /opt/neural-nexus
 # Or wherever you want to deploy
 ```
 
@@ -81,7 +81,7 @@ nano .env
 Required environment variables:
 ```env
 # Database
-DATABASE_URL=postgresql://dataset_user:your_secure_password@localhost:5432/dataset_curation
+DATABASE_URL=postgresql://nexus_user:your_secure_password@localhost:5432/neural_nexus
 
 # Session
 SESSION_SECRET=your_random_64_char_session_secret_here
@@ -122,7 +122,7 @@ NODE_ENV=production node server/index.js
 sudo npm install -g pm2
 
 # Start application
-pm2 start server/index.js --name dataset-curation
+pm2 start server/index.js --name neural-nexus
 
 # Setup auto-restart on system reboot
 pm2 startup
@@ -131,7 +131,7 @@ pm2 save
 
 ### Option 3: Systemd Service
 
-Create `/etc/systemd/system/dataset-curation.service`:
+Create `/etc/systemd/system/neural-nexus.service`:
 
 ```ini
 [Unit]
@@ -141,9 +141,9 @@ After=network.target postgresql.service
 [Service]
 Type=simple
 User=www-data
-WorkingDirectory=/opt/dataset-curation
+WorkingDirectory=/opt/neural-nexus
 Environment=NODE_ENV=production
-EnvironmentFile=/opt/dataset-curation/.env
+EnvironmentFile=/opt/neural-nexus/.env
 ExecStart=/usr/bin/node server/index.js
 Restart=always
 RestartSec=10
@@ -155,9 +155,9 @@ WantedBy=multi-user.target
 Enable and start:
 ```bash
 sudo systemctl daemon-reload
-sudo systemctl enable dataset-curation
-sudo systemctl start dataset-curation
-sudo systemctl status dataset-curation
+sudo systemctl enable neural-nexus
+sudo systemctl start neural-nexus
+sudo systemctl status neural-nexus
 ```
 
 ## Nginx Reverse Proxy (Optional but Recommended)
@@ -169,7 +169,7 @@ sudo apt-get install -y nginx
 
 2. **Configure Site**
 
-Create `/etc/nginx/sites-available/dataset-curation`:
+Create `/etc/nginx/sites-available/neural-nexus`:
 ```nginx
 server {
     listen 80;
@@ -198,7 +198,7 @@ server {
 
 Enable site:
 ```bash
-sudo ln -s /etc/nginx/sites-available/dataset-curation /etc/nginx/sites-enabled/
+sudo ln -s /etc/nginx/sites-available/neural-nexus /etc/nginx/sites-enabled/
 sudo nginx -t
 sudo systemctl restart nginx
 ```
@@ -243,10 +243,10 @@ sudo ufw enable
 ### Application Logs
 ```bash
 # With PM2
-pm2 logs dataset-curation
+pm2 logs neural-nexus
 
 # With systemd
-sudo journalctl -u dataset-curation -f
+sudo journalctl -u neural-nexus -f
 ```
 
 ### PostgreSQL Logs
@@ -264,7 +264,7 @@ sudo tail -f /var/log/nginx/error.log
 
 ### Backup Database
 ```bash
-pg_dump -U dataset_user dataset_curation > backup_$(date +%Y%m%d).sql
+pg_dump -U nexus_user neural_nexus > backup_$(date +%Y%m%d).sql
 ```
 
 ### Update Application
@@ -279,15 +279,15 @@ npm install --production
 npm run build
 
 # Restart
-pm2 restart dataset-curation
+pm2 restart neural-nexus
 # or
-sudo systemctl restart dataset-curation
+sudo systemctl restart neural-nexus
 ```
 
 ## Troubleshooting
 
 ### Application won't start
-- Check logs: `pm2 logs` or `journalctl -u dataset-curation`
+- Check logs: `pm2 logs` or `journalctl -u neural-nexus`
 - Verify DATABASE_URL is correct
 - Ensure PostgreSQL is running: `sudo systemctl status postgresql`
 - Check FFmpeg is installed: `ffmpeg -version`

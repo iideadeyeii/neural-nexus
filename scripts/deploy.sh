@@ -70,11 +70,11 @@ echo -e "${YELLOW}Database Setup${NC}"
 read -p "Create new database? (y/n): " create_db
 
 if [ "$create_db" = "y" ]; then
-    read -p "Enter database name [dataset_curation]: " db_name
-    db_name=${db_name:-dataset_curation}
+    read -p "Enter database name [neural_nexus]: " db_name
+    db_name=${db_name:-neural_nexus}
     
-    read -p "Enter database user [dataset_user]: " db_user
-    db_user=${db_user:-dataset_user}
+    read -p "Enter database user [nexus_user]: " db_user
+    db_user=${db_user:-nexus_user}
     
     read -sp "Enter database password: " db_pass
     echo ""
@@ -96,7 +96,7 @@ fi
 echo ""
 
 # Application setup
-DEPLOY_DIR="/opt/dataset-curation"
+DEPLOY_DIR="/opt/neural-nexus"
 read -p "Enter deployment directory [$DEPLOY_DIR]: " custom_dir
 DEPLOY_DIR=${custom_dir:-$DEPLOY_DIR}
 
@@ -153,7 +153,7 @@ read -p "Install PM2 process manager? (y/n): " install_pm2
 if [ "$install_pm2" = "y" ]; then
     npm install -g pm2
     
-    sudo -u $DEPLOY_USER pm2 start server/index.js --name dataset-curation
+    sudo -u $DEPLOY_USER pm2 start server/index.js --name neural-nexus
     sudo -u $DEPLOY_USER pm2 save
     
     # Setup startup script
@@ -164,8 +164,8 @@ if [ "$install_pm2" = "y" ]; then
     echo ""
     echo "Useful PM2 commands:"
     echo "  pm2 status              - Check status"
-    echo "  pm2 logs dataset-curation - View logs"
-    echo "  pm2 restart dataset-curation - Restart app"
+    echo "  pm2 logs neural-nexus - View logs"
+    echo "  pm2 restart neural-nexus - Restart app"
 fi
 
 # Setup Nginx
@@ -176,7 +176,7 @@ if [ "$install_nginx" = "y" ]; then
     
     read -p "Enter domain name (or server IP): " domain_name
     
-    cat > /etc/nginx/sites-available/dataset-curation <<EOF
+    cat > /etc/nginx/sites-available/neural-nexus <<EOF
 server {
     listen 80;
     server_name $domain_name;
@@ -201,7 +201,7 @@ server {
 }
 EOF
     
-    ln -sf /etc/nginx/sites-available/dataset-curation /etc/nginx/sites-enabled/
+    ln -sf /etc/nginx/sites-available/neural-nexus /etc/nginx/sites-enabled/
     nginx -t
     systemctl restart nginx
     
@@ -216,7 +216,7 @@ echo "Access application at: http://$domain_name (or http://localhost:5000)"
 echo ""
 echo "Next steps:"
 echo "1. Edit $DEPLOY_DIR/.env to configure object storage"
-echo "2. Review logs: pm2 logs dataset-curation"
+echo "2. Review logs: pm2 logs neural-nexus"
 echo "3. Check status: pm2 status"
 echo ""
 echo "See DEPLOYMENT.md for detailed documentation"

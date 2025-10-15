@@ -1,12 +1,12 @@
 #!/bin/bash
 
 # Database backup script
-# Add to crontab for automated backups: 0 2 * * * /opt/dataset-curation/scripts/backup.sh
+# Add to crontab for automated backups: 0 2 * * * /opt/neural-nexus/scripts/backup.sh
 
-BACKUP_DIR="/var/backups/dataset-curation"
+BACKUP_DIR="/var/backups/neural-nexus"
 TIMESTAMP=$(date +%Y%m%d_%H%M%S)
-DB_NAME="dataset_curation"
-DB_USER="dataset_user"
+DB_NAME="neural_nexus"
+DB_USER="nexus_user"
 
 # Create backup directory
 mkdir -p $BACKUP_DIR

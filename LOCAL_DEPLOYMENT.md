@@ -12,7 +12,7 @@ This guide is for deploying Neural Nexus on a local Ubuntu 22.04 machine using *
 
 ```bash
 # Clone or copy the project files to your Ubuntu machine
-cd /path/to/dataset-curation
+cd /path/to/neural-nexus
 
 # Run the automated deployment script
 sudo bash scripts/deploy.sh
@@ -60,11 +60,11 @@ sudo apt-get install -y build-essential
 sudo -u postgres psql
 
 # In PostgreSQL shell, run:
-CREATE DATABASE dataset_curation;
-CREATE USER dataset_user WITH PASSWORD 'your_secure_password';
-GRANT ALL PRIVILEGES ON DATABASE dataset_curation TO dataset_user;
-\c dataset_curation
-GRANT ALL ON SCHEMA public TO dataset_user;
+CREATE DATABASE neural_nexus;
+CREATE USER nexus_user WITH PASSWORD 'your_secure_password';
+GRANT ALL PRIVILEGES ON DATABASE neural_nexus TO nexus_user;
+\c neural_nexus
+GRANT ALL ON SCHEMA public TO nexus_user;
 \q
 ```
 
@@ -72,7 +72,7 @@ GRANT ALL ON SCHEMA public TO dataset_user;
 
 ```bash
 # Navigate to application directory
-cd /opt/dataset-curation
+cd /opt/neural-nexus
 
 # Install dependencies
 npm install
@@ -85,7 +85,7 @@ nano .env
 **Configure `.env` for local storage:**
 ```env
 # Database
-DATABASE_URL=postgresql://dataset_user:your_secure_password@localhost:5432/dataset_curation
+DATABASE_URL=postgresql://nexus_user:your_secure_password@localhost:5432/neural_nexus
 
 # Session Secret (generate with: openssl rand -base64 64)
 SESSION_SECRET=your_random_64_character_secret_here
@@ -96,7 +96,7 @@ PORT=5000
 
 # Local Storage Configuration
 USE_LOCAL_STORAGE=true
-LOCAL_STORAGE_PATH=/var/lib/dataset-curation/uploads
+LOCAL_STORAGE_PATH=/var/lib/neural-nexus/uploads
 
 # Comment out or remove GCS variables
 # DEFAULT_OBJECT_STORAGE_BUCKET_ID=
@@ -107,14 +107,14 @@ LOCAL_STORAGE_PATH=/var/lib/dataset-curation/uploads
 
 ```bash
 # Create uploads directory
-sudo mkdir -p /var/lib/dataset-curation/uploads
-sudo mkdir -p /var/lib/dataset-curation/uploads/normalized
-sudo mkdir -p /var/lib/dataset-curation/uploads/public
-sudo mkdir -p /var/lib/dataset-curation/uploads/.private
+sudo mkdir -p /var/lib/neural-nexus/uploads
+sudo mkdir -p /var/lib/neural-nexus/uploads/normalized
+sudo mkdir -p /var/lib/neural-nexus/uploads/public
+sudo mkdir -p /var/lib/neural-nexus/uploads/.private
 
 # Set permissions (replace 'your-username' with your actual username)
-sudo chown -R your-username:your-username /var/lib/dataset-curation
-chmod -R 755 /var/lib/dataset-curation
+sudo chown -R your-username:your-username /var/lib/neural-nexus
+chmod -R 755 /var/lib/neural-nexus
 ```
 
 ### Step 5: Initialize Database
@@ -137,7 +137,7 @@ npm run build
 sudo npm install -g pm2
 
 # Start application
-pm2 start server/index.js --name dataset-curation
+pm2 start server/index.js --name neural-nexus
 
 # Setup auto-start on reboot
 pm2 startup
@@ -147,13 +147,13 @@ pm2 save
 pm2 status
 
 # View logs
-pm2 logs dataset-curation
+pm2 logs neural-nexus
 ```
 
 **Option B: Using systemd service**
 ```bash
 # Create service file
-sudo nano /etc/systemd/system/dataset-curation.service
+sudo nano /etc/systemd/system/neural-nexus.service
 ```
 
 Paste this content:
@@ -165,9 +165,9 @@ After=network.target postgresql.service
 [Service]
 Type=simple
 User=your-username
-WorkingDirectory=/opt/dataset-curation
+WorkingDirectory=/opt/neural-nexus
 Environment=NODE_ENV=production
-EnvironmentFile=/opt/dataset-curation/.env
+EnvironmentFile=/opt/neural-nexus/.env
 ExecStart=/usr/bin/node server/index.js
 Restart=always
 RestartSec=10
@@ -179,9 +179,9 @@ WantedBy=multi-user.target
 Enable and start:
 ```bash
 sudo systemctl daemon-reload
-sudo systemctl enable dataset-curation
-sudo systemctl start dataset-curation
-sudo systemctl status dataset-curation
+sudo systemctl enable neural-nexus
+sudo systemctl start neural-nexus
+sudo systemctl status neural-nexus
 ```
 
 ---
@@ -207,7 +207,7 @@ If you want to access the app on port 80 (standard HTTP):
 sudo apt-get install -y nginx
 
 # Create configuration
-sudo nano /etc/nginx/sites-available/dataset-curation
+sudo nano /etc/nginx/sites-available/neural-nexus
 ```
 
 Paste this configuration:
@@ -238,7 +238,7 @@ server {
 
 Enable and restart:
 ```bash
-sudo ln -s /etc/nginx/sites-available/dataset-curation /etc/nginx/sites-enabled/
+sudo ln -s /etc/nginx/sites-available/neural-nexus /etc/nginx/sites-enabled/
 sudo nginx -t
 sudo systemctl restart nginx
 ```
@@ -253,18 +253,18 @@ Now access at: http://localhost or http://YOUR_SERVER_IP
 
 **With PM2:**
 ```bash
-pm2 start dataset-curation
-pm2 stop dataset-curation
-pm2 restart dataset-curation
-pm2 logs dataset-curation
+pm2 start neural-nexus
+pm2 stop neural-nexus
+pm2 restart neural-nexus
+pm2 logs neural-nexus
 ```
 
 **With systemd:**
 ```bash
-sudo systemctl start dataset-curation
-sudo systemctl stop dataset-curation
-sudo systemctl restart dataset-curation
-sudo journalctl -u dataset-curation -f
+sudo systemctl start neural-nexus
+sudo systemctl stop neural-nexus
+sudo systemctl restart neural-nexus
+sudo journalctl -u neural-nexus -f
 ```
 
 ### Backup Database
@@ -281,7 +281,7 @@ psql -U dataset_user dataset_curation < backup_20231015.sql
 
 ```bash
 # Backup uploads directory
-sudo tar -czf uploads_backup_$(date +%Y%m%d).tar.gz /var/lib/dataset-curation/uploads
+sudo tar -czf uploads_backup_$(date +%Y%m%d).tar.gz /var/lib/neural-nexus/uploads
 
 # Restore
 sudo tar -xzf uploads_backup_20231015.tar.gz -C /
@@ -298,10 +298,10 @@ The uploads directory will grow as you add more assets. Monitor disk usage:
 df -h
 
 # Check uploads directory size
-du -sh /var/lib/dataset-curation/uploads
+du -sh /var/lib/neural-nexus/uploads
 
 # Find large files
-find /var/lib/dataset-curation/uploads -type f -size +100M -exec ls -lh {} \;
+find /var/lib/neural-nexus/uploads -type f -size +100M -exec ls -lh {} \;
 ```
 
 To free up space, you can delete old datasets or normalized files after export.
@@ -337,9 +337,9 @@ sudo ufw status
 
 ```bash
 # Check logs
-pm2 logs dataset-curation
+pm2 logs neural-nexus
 # or
-sudo journalctl -u dataset-curation -f
+sudo journalctl -u neural-nexus -f
 
 # Check if port 5000 is already in use
 sudo lsof -i :5000
@@ -352,11 +352,11 @@ psql -U dataset_user -d dataset_curation
 
 ```bash
 # Check permissions
-ls -la /var/lib/dataset-curation/uploads
+ls -la /var/lib/neural-nexus/uploads
 
 # Fix permissions if needed
-sudo chown -R your-username:your-username /var/lib/dataset-curation
-chmod -R 755 /var/lib/dataset-curation
+sudo chown -R your-username:your-username /var/lib/neural-nexus
+chmod -R 755 /var/lib/neural-nexus
 ```
 
 ### Video processing errors
@@ -382,7 +382,7 @@ sudo systemctl status postgresql
 sudo systemctl restart postgresql
 
 # Verify DATABASE_URL in .env
-cat /opt/dataset-curation/.env | grep DATABASE_URL
+cat /opt/neural-nexus/.env | grep DATABASE_URL
 ```
 
 ---
@@ -413,8 +413,8 @@ sudo systemctl restart postgresql
 If processing large videos, increase Node.js memory:
 ```bash
 # With PM2
-pm2 delete dataset-curation
-pm2 start server/index.js --name dataset-curation --node-args="--max-old-space-size=4096"
+pm2 delete neural-nexus
+pm2 start server/index.js --name neural-nexus --node-args="--max-old-space-size=4096"
 pm2 save
 ```
 
@@ -431,7 +431,7 @@ pm2 save
    ```bash
    # Add to crontab
    crontab -e
-   # Add line: 0 2 * * * /opt/dataset-curation/scripts/backup.sh
+   # Add line: 0 2 * * * /opt/neural-nexus/scripts/backup.sh
    ```
 4. **Monitor logs** regularly for errors or security issues
 5. **Firewall rules** - only open necessary ports

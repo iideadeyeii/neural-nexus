@@ -111,13 +111,13 @@ docker compose logs --tail=100 app
 ### Database Management
 ```bash
 # Access PostgreSQL shell
-docker compose exec postgres psql -U dataset_user -d dataset_curation
+docker compose exec postgres psql -U nexus_user -d neural_nexus
 
 # Backup database
-docker compose exec postgres pg_dump -U dataset_user dataset_curation > backup.sql
+docker compose exec postgres pg_dump -U nexus_user neural_nexus > backup.sql
 
 # Restore database
-docker compose exec -T postgres psql -U dataset_user dataset_curation < backup.sql
+docker compose exec -T postgres psql -U nexus_user neural_nexus < backup.sql
 ```
 
 ### Application Management
@@ -233,7 +233,7 @@ services:
 docker compose ps
 
 # Detailed health status
-docker inspect dataset-curation-app | grep -A 5 Health
+docker inspect neural-nexus-app | grep -A 5 Health
 ```
 
 ### Resource Usage
@@ -242,7 +242,7 @@ docker inspect dataset-curation-app | grep -A 5 Health
 docker stats
 
 # Specific container
-docker stats dataset-curation-app
+docker stats neural-nexus-app
 ```
 
 ## Backup and Restore
@@ -252,14 +252,14 @@ docker stats dataset-curation-app
 Create `backup.sh`:
 ```bash
 #!/bin/bash
-BACKUP_DIR="/backups/dataset-curation"
+BACKUP_DIR="/backups/neural-nexus"
 mkdir -p $BACKUP_DIR
 
 # Database backup
-docker compose exec -T postgres pg_dump -U dataset_user dataset_curation | gzip > $BACKUP_DIR/db_$(date +%Y%m%d_%H%M%S).sql.gz
+docker compose exec -T postgres pg_dump -U nexus_user neural_nexus | gzip > $BACKUP_DIR/db_$(date +%Y%m%d_%H%M%S).sql.gz
 
 # Uploads backup (if using local storage)
-docker run --rm -v dataset-curation_uploads_data:/data -v $BACKUP_DIR:/backup alpine tar czf /backup/uploads_$(date +%Y%m%d_%H%M%S).tar.gz -C /data .
+docker run --rm -v neural-nexus_uploads_data:/data -v $BACKUP_DIR:/backup alpine tar czf /backup/uploads_$(date +%Y%m%d_%H%M%S).tar.gz -C /data .
 
 # Cleanup old backups (keep 30 days)
 find $BACKUP_DIR -name "*.gz" -mtime +30 -delete
@@ -277,10 +277,10 @@ Add to crontab:
 docker compose down
 
 # Restore database
-gunzip < backup.sql.gz | docker compose exec -T postgres psql -U dataset_user dataset_curation
+gunzip < backup.sql.gz | docker compose exec -T postgres psql -U nexus_user neural_nexus
 
 # Restore uploads
-docker run --rm -v dataset-curation_uploads_data:/data -v $(pwd):/backup alpine tar xzf /backup/uploads_backup.tar.gz -C /data
+docker run --rm -v neural-nexus_uploads_data:/data -v $(pwd):/backup alpine tar xzf /backup/uploads_backup.tar.gz -C /data
 
 # Restart
 docker compose up -d
@@ -322,7 +322,7 @@ docker compose exec app env | grep DATABASE_URL
 docker compose exec app ping postgres
 
 # Verify database credentials
-docker compose exec postgres psql -U dataset_user -d dataset_curation
+docker compose exec postgres psql -U nexus_user -d neural_nexus
 ```
 
 ### Out of disk space
@@ -380,6 +380,6 @@ Example with external services:
 services:
   app:
     environment:
-      DATABASE_URL: postgresql://user:pass@external-db.example.com:5432/dataset_curation
+      DATABASE_URL: postgresql://user:pass@external-db.example.com:5432/neural_nexus
       DEFAULT_OBJECT_STORAGE_BUCKET_ID: production-bucket
 ```
