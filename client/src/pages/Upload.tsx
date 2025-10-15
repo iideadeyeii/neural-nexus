@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { ObjectUploader } from "@/components/ObjectUploader";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Upload as UploadIcon, FileImage, FileVideo, FileText, CheckCircle } from "lucide-react";
@@ -7,11 +7,18 @@ import type { UploadResult } from "@uppy/core";
 export default function Upload() {
   const [uploadedFiles, setUploadedFiles] = useState<string[]>([]);
 
+  // Store mapping of upload URL to storage path (persists across renders)
+  const uploadUrlToStoragePath = useRef(new Map<string, string>());
+
   const handleGetUploadParameters = async () => {
     const response = await fetch("/api/objects/upload", {
       method: "POST",
     });
     const data = await response.json();
+    
+    // Store the mapping for later use (persists across renders)
+    uploadUrlToStoragePath.current.set(data.uploadURL, data.storagePath);
+    
     return {
       method: "PUT" as const,
       url: data.uploadURL,
@@ -19,7 +26,9 @@ export default function Upload() {
   };
 
   const handleUploadComplete = async (result: UploadResult<Record<string, unknown>, Record<string, unknown>>) => {
-    const fileNames = result.successful.map((file) => file.name);
+    if (!result.successful) return;
+    
+    const fileNames = result.successful.map((file) => file.name).filter((name): name is string => !!name);
     setUploadedFiles((prev) => [...prev, ...fileNames]);
     
     // Create asset records for uploaded files
@@ -30,6 +39,9 @@ export default function Upload() {
         ? "video" 
         : "document";
 
+      // Get the storage path from our mapping
+      const storagePath = uploadUrlToStoragePath.current.get(file.uploadURL) || file.uploadURL;
+
       try {
         await fetch("/api/assets", {
           method: "POST",
@@ -38,7 +50,7 @@ export default function Upload() {
             fileName: file.name,
             fileSize: file.size,
             mimeType: file.type,
-            uploadURL: file.uploadURL,
+            uploadURL: storagePath,  // Use storage path instead of upload URL
             modality,
           }),
         });

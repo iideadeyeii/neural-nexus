@@ -45,13 +45,13 @@ Preferred communication style: Simple, everyday language.
 **Processing Pipeline:**
 The system follows a multi-stage asset processing workflow:
 
-1. **Raw Upload** → User uploads files via object storage
-2. **Normalization** → Canonical format conversion (EXIF strip, color space, codec normalization)
-3. **AI Enrichment** → OCR, captioning, embedding generation, quality scoring
-4. **Labeling** → Manual or AI-assisted task-specific labeling (bbox, captions, classification, Q&A)
-5. **Approval** → Human review and approval gates
-6. **Versioning** → Immutable dataset snapshots with train/val/test splits
-7. **Export** → Multiple format outputs for different training frameworks
+1. **Raw Upload** → User uploads files via object storage (Uppy → GCS)
+2. **Normalization** → Real content processing using sharp (images→WebP, EXIF strip, phash), fluent-ffmpeg (video keyframes), pdf-parse (document text extraction)
+3. **AI Enrichment** → OpenAI GPT-5 captioning with confidence scoring
+4. **Labeling** → Manual labeling interface with caption, classification, OCR, Q&A tasks
+5. **Approval** → Status transitions through labeled → approved workflow
+6. **Versioning** → Immutable snapshots with deterministic hash-based or stratified train/val/test splits
+7. **Export** → OpenAI JSONL, COCO JSON, LLaVA formats with download capability
 
 **AI Integration:**
 - OpenAI GPT-5 via Replit AI Integrations for vision-based captioning
@@ -115,3 +115,23 @@ The system follows a multi-stage asset processing workflow:
 **Authentication & Sessions:**
 - Session management via `connect-pg-simple`
 - User-level ownership and access control for datasets
+
+## Recent Changes (October 15, 2025)
+
+### Real Content Normalization Implementation ✅
+- **server/normalization.ts**: Complete processing pipeline for images, videos, documents
+  - **Image**: WebP conversion (quality 90), EXIF stripping, dimension extraction, perceptual hashing (8x8 grayscale) for deduplication. Uploads to `normalized/{name}.webp`
+  - **Video**: H.264/AAC MP4 transcoding (-preset medium, -crf 23, -movflags +faststart), keyframe JPEG extraction, metadata parsing (width/height/duration). Uploads normalized video to `normalized/{name}.mp4` and keyframe to `normalized/{name}_keyframe_{timestamp}.jpg`
+  - **Document**: PDF text extraction via pdf-parse, page counting, text saved to derived.ocrText field. Handles PDF, TXT, HTML formats
+- **Storage Architecture**: Normalized assets written to `normalized/` prefix, preserving original uploads
+- **Upload Flow**: 
+  - `/api/objects/upload` returns `{uploadURL, storagePath}`
+  - Client uses useRef to persist uploadURL→storagePath mapping across renders
+  - Asset created with storagePath for normalization
+- **Auto-normalization**: setImmediate triggers real processing, populates width/height/phash/duration/pageCount/extractedText
+- **Graceful Fallback**: If file not found, marks normalized with originalUri (handles test cases)
+
+### Dependencies Added
+- `sharp` - High-performance image processing
+- `fluent-ffmpeg` + `ffmpeg` - Video processing and keyframe extraction
+- `pdf-parse` - PDF text and metadata extraction

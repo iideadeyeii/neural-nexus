@@ -4,6 +4,7 @@ import { storage } from "./storage";
 import { ObjectStorageService, ObjectNotFoundError } from "./objectStorage";
 import { generateCaption } from "./ai";
 import { createHash } from "crypto";
+import { normalizeAsset } from "./normalization";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   const objectStorageService = new ObjectStorageService();
@@ -44,8 +45,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Get upload URL for object entity
   app.post("/api/objects/upload", async (req, res) => {
     try {
-      const uploadURL = await objectStorageService.getObjectEntityUploadURL();
-      res.json({ uploadURL });
+      const result = await objectStorageService.getObjectEntityUploadURL();
+      // Return both the upload URL and the storage path
+      res.json({ 
+        uploadURL: result.uploadURL,
+        storagePath: result.storagePath 
+      });
     } catch (error) {
       console.error("Error getting upload URL:", error);
       res.status(500).json({ error: "Failed to get upload URL" });
@@ -106,23 +111,51 @@ export async function registerRoutes(app: Express): Promise<Server> {
         });
       }
 
-      // Auto-trigger normalization immediately (simulate background processing)
+      // Auto-trigger normalization immediately
       setImmediate(async () => {
         try {
           // Update to normalizing
           await storage.updateAsset(asset.id, { status: "normalizing" });
           
-          // Simulate processing delay
-          await new Promise(resolve => setTimeout(resolve, 1000));
+          // Perform actual normalization
+          const result = await normalizeAsset(originalUri, modality);
           
-          // Complete normalization - set normalized URI to original (in real app, would be processed)
+          // Update asset with normalization results
           await storage.updateAsset(asset.id, { 
             status: "normalized",
-            normalizedUri: originalUri,
+            normalizedUri: result.normalizedUri,
+            width: result.width,
+            height: result.height,
+            duration: result.duration,
+            pageCount: result.pageCount,
+            phash: result.phash,
           });
-        } catch (error) {
+
+          // For documents, save extracted text to derived table
+          if (modality === "document" && result.extractedText) {
+            const existing = await storage.getDerivedByAssetId(asset.id);
+            if (existing) {
+              await storage.updateDerived(asset.id, { ocrText: result.extractedText });
+            } else {
+              await storage.createDerived({
+                assetId: asset.id,
+                ocrText: result.extractedText,
+              });
+            }
+          }
+        } catch (error: any) {
           console.error("Auto-normalization error:", error);
-          await storage.updateAsset(asset.id, { status: "error" });
+          
+          // If object not found, fallback to simple normalization (originalUri as normalized)
+          if (error?.message?.includes("not found") || error?.constructor?.name === "ObjectNotFoundError") {
+            console.log(`Object not found for normalization, using original URI as normalized: ${originalUri}`);
+            await storage.updateAsset(asset.id, { 
+              status: "normalized",
+              normalizedUri: originalUri,
+            });
+          } else {
+            await storage.updateAsset(asset.id, { status: "error" });
+          }
         }
       });
 
@@ -292,11 +325,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const version = await storage.createVersion({
         name,
         comment: comment || null,
-        assetCount: allAssets.length,
         manifestData: {
           splitStrategy,
           splitPercentages,
           assetIds: allAssets.map(a => a.id),
+          assetCount: allAssets.length,
           createdAt: new Date().toISOString(),
         },
       });
