@@ -118,6 +118,27 @@ The system follows a multi-stage asset processing workflow:
 
 ## Recent Changes (October 15, 2025)
 
+### Complete Neural Nexus Rebranding ✅
+- **Frontend UI Updates**: 
+  - Main header: "NEURAL NEXUS" with "v2.0 // QUANTUM CORE" subtitle
+  - Sidebar: "Neural Nexus" branding with "AI Training Lab" tagline
+  - Page title: "Neural Nexus - AI Training Lab"
+- **Deployment Configuration**: Complete standardization across all deployment files
+  - **Database naming**: `neural_nexus` (database), `nexus_user` (database user)
+  - **Service naming**: `neural-nexus` (systemd/PM2 services)
+  - **Container naming**: `neural-nexus-db`, `neural-nexus-app`, `neural-nexus-nginx`
+  - **Paths**: `/opt/neural-nexus` (deployment), `/var/lib/neural-nexus` (data), `/var/backups/neural-nexus` (backups)
+- **Documentation Updates**: All deployment guides consistently updated
+  - `DEPLOYMENT.md`: Native Ubuntu deployment with neural-nexus naming
+  - `LOCAL_DEPLOYMENT.md`: Local development setup guide
+  - `DOCKER_DEPLOYMENT.md`: Docker containerized deployment
+  - `QUICKSTART.md`: Quick reference for all deployment methods
+  - `docker-compose.yml`: Production-ready container orchestration
+  - `.env.example`: Environment configuration template
+  - `scripts/deploy.sh`: Automated deployment script with neural-nexus defaults
+  - `scripts/backup.sh`: Database backup automation for neural_nexus
+- **Verified**: Architect reviewed all changes - zero legacy "dataset-curation" references remain
+
 ### Quantum Particle Wave Effects ✅
 - **Advanced Quantum Animations**: Complete quantum physics-inspired visual system
   - **Quantum Wave Motion** (`quantum-wave`): Particles follow sine wave trajectories with synchronized rotation
